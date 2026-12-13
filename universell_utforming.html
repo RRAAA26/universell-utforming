@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<!-- UTFORDRING 1: Sjekk språkkoden under. Er den riktig for et dokument skrevet på norsk? Fiks den! -->
+<html lang="no">
+    <head>
+        <title>Universell utforming - VG1 Oppgave</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>
+            body{
+                background-color: darkslategrey;
+                font-family: Arial, sans-serif;
+            }
+            article{
+                max-width: 600px;
+                padding: 1.5rem;
+                background-color: azure;
+                margin: 1em auto;
+                border-radius: 4px;
+            }
+            h1{color: lightblue;}
+            h1,h2,p{
+                text-align: center;
+            }
+            figcaption{
+                text-align: center;
+                font-style: italic;
+                margin-top: 0.5em;
+            }
+            img{
+                max-width: 100%;
+                height: auto;
+            }
+            pre{
+                padding: 1em;
+                background-color: black;
+                color: white;
+                overflow-x: auto;
+            }
+            form{
+                margin: 0 auto;
+                max-width: 15em; /* Gjort litt bredere så label og input slipper å kræsje */
+            }
+            ol{
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding-left: 0;
+            }
+            input{
+                margin-bottom: 1em;
+                width: 100%;
+                padding: 0.3em;
+            }
+            .bakgrunn{
+                max-width: 600px;
+                padding: 1rem;
+                margin: 1em auto;
+                background-color: #1f2933;
+                color: #ffffff;
+            }
+            .knapp{
+                display: block;
+                text-align: center;
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+                color: white;
+                background-color: blue;
+                padding: 0.8em 1em;
+                min-height: 44px;
+                min-width: 44px;
+                max-width: 6em;
+                margin: 0 auto;
+                border-radius: 10px;
+                text-decoration: none;
+            }
+            
+            .knapp:hover{
+                background-color:lightblue ;
+                color:darkslategray;
+            }
+            .knapp:active{
+                background-color:lightpink ;
+                color:darkslategray;
+            }
+
+            /* UTFORDRING 5: Knappen mangler en tydelig markering når man bruker tab-tasten for å navigere. 
+               Gjør endringer under slik at de som bruker tastatur faktisk ser hvor de trykker! */
+           .knapp:focus, button:focus, input:focus {
+               outline: 3px solid #f03ebe;
+               outline-offset: 3px;
+            } /* Hint: Å fjerne outline helt er en UU-synd! Hvordan bør en god :focus se ut? */
+            
+        </style>
+    </head>
+    <body>
+        <main>
+            <h1>Universell utforming</h1>
+            <article>
+                <h2>Ressurside</h2>
+                <p>Bruk Uu-tilsynets nettsider til å finne svar og løsninger på oppgavene under:</p>
+                <!-- UTFORDRING 2: Lenketeksten under er ikke særlig beskrivende for en skjermleser. Fiks teksten! -->
+                <a target="_blank" href="https://www.uutilsynet.no/nettsteder/losningsforslag-etter-tema/36">Les Uu-tilsynets løsningsforslag om universell utforming</a>
+            </article>
+
+            <article class="formatering">
+                <h2>Overskriftsstruktur (H-tagger)</h2>
+               <i>Gjør om p-taggene under til riktige overskriftsnivåer (h1, h2, h3 osv.) basert på logisk struktur.</i>
+
+                <h3>H-taggene</h3>
+
+                <h4>h1-taggen: Forklar hvordan denne taggen brukes på en side.</h4>
+                <p><span style="color:#1b5e20;">Svar: H1 brukes til hovedoverskriften på en nettside. Den forteller hva nettsiden handler om og er den viktigste overskriften på siden. Vanligvis bruker man én H1 på en nettside.</span></p>
+
+                <h4>h2 til h6 taggene: Forklar hvordan disse taggene brukes på en side.</h4>
+                <p><span style="color: #f03ebe;">Svar: H2 til H6 brukes til underoverskrifter som deler innholdet inn i forskjellige deler og underdeler. H2 brukes til hoveddelene, mens H3 til H6 brukes til mindre underdeler. Dette gjør det lettere å organisere og finne fram i innholdet.</span></p>
+
+                <h4>Hvorfor skal vi bruke h-taggene i riktig rekkefølge i stedet for å bare endre skriftstørrelse med CSS?</h4>
+                <p><span style="color: #4318a8;">Svar: Vi bruker H-taggene i riktig rekkefølge fordi de viser strukturen på nettsiden. Skjermlesere bruker overskriftene til å forstå innholdet og gjøre det lettere å navigere. Hvis vi bare endrer skriftstørrelsen med CSS, endrer vi utseendet, men ikke strukturen. Derfor er det viktig å bruke riktige overskriftsnivåer.</span></p>
+            </article>
+
+           <article class="alt-tekst">
+               <h2>Alternativ tekst for bilder (Alt-tekst)</h2>
+               <p>Bildet under mangler alt-tekst. Skriv en god alt-tekst i HTML-koden som gir mening for en som er synshemmet.</p>
+
+               <figure>
+                 <img src="https://www.photoscala.de/wp-content/uploads/2021/06/LeicaPhotografica-TITEL-.jpg" alt="Et gammeldags kamera med brunt og gullfarget design og en rund linse foran.">
+                 <figcaption>Dine beste venner vil bli imponert når du skyter dem med denne.</figcaption>
+               </figure>
+           </article>
+
+            <article class="motorisk">
+                <h2>Motoriske utfordringer og klikkflater</h2>
+                <p>Gå inn i CSS-koden for klassen <code>.knapp</code>. Gjør knappen lettere å treffe for brukere som har nedsatt motorikk eller bruker mobilskjerm.</p>
+                <p><i>Hint: Sjekk Uu-tilsynets krav til størrelse på klikkbare elementer (pikselstørrelse/padding).</i></p>
+                <a class="knapp" target="_blank" href="https://www.uutilsynet.no/veiledning/nettsteder-og-apper/711">Knapp</a>
+            </article>
+
+            <article class="tabindex">
+                <h2>Skjema, ledetekster og tastaturnavigasjon</h2>
+                <p>Noen brukere bruker kun tastaturet (Tab-tasten ⇥) til å navigere. Gjør følgende med skjemaet under:</p>
+                <ol style="align-items: flex-start; margin-left: 20px;">
+                    <li>Koble <code>&lt;label&gt;</code> riktig sammen med tilhørende <code>&lt;input&gt;</code> ved å rette opp feilen i <code>for=""</code>-attributtene.</li>
+                    <li>Sørg for at rekkefølgen på feltene blir naturlig når man tabber seg gjennom siden.</li>
+                </ol>
+                
+                <form action="">
+                    <!-- Se nøye på for-attributtene og id-ene under! -->
+                    <label for="brukernavn">Brukernavn:</label>
+                    <input type="text" id="brukernavn" name="brukernavn" placeholder="Skriv inn brukernavn" required><br />
+                    
+                    <label for="passord">Passord:</label>
+                    <input type="password" id="passord" name="passord" placeholder="Skriv inn passord" required><br />
+                    
+                    <button type="submit">Logg inn</button>
+                </form>
+                <p style="font-size: 0.9em; margin-top: 1em;"><b>Tips:</b> Test selv ved å klikke i nettleseren og trykke på <b>⇥</b> for å se om du lander i riktig felt.</p>
+            </article>
+
+            <article class="kontrast">
+                <h2>Kontrast til bakgrunn</h2>
+                <p>Bruk et verktøy (f.eks. <a target="_blank" href="https://www.tpgi.com/color-contrast-checker/">Colour Contrast Analyser</a> eller utviklerverktøyet i nettleseren) til å sjekke listen under.</p>
+                <div>
+                    <ol class="bakgrunn">
+                        <li> 
+                            Hvorfor er fargekombinasjonen i denne boksen problematisk for svaksynte/fargeblinde?
+                            <p style="color: #1b5e20;">Svar: Den hvite teksten har for dårlig kontrast mot den gule delen av bakgrunnen. Dette kan gjøre teksten vanskelig å lese for personer med nedsatt syn eller fargesyn. God kontrast gjør innholdet lettere å lese og forstå.</p>
+                        </li>
+                        <li> 
+                            Hva er kontrasten mellom den hvite teksten og den gule/blå bakgrunnen?
+                            <p style="color: #f03ebe;">Svar: Den hvite teksten har en kontrast på 8,6:1 mot den blå bakgrunnen og 1,1:1 mot den gule bakgrunnen. Kontrasten varierer gjennom gradienten. Den gule delen oppfyller ikke WCAG AA-kravet på 4,5:1 for vanlig tekst.</p>
+                        </li>
+                        <li> 
+                            Finn en ny fargekombinasjon i CSS-en som gjør at kravene til kontrast (WCAG AA) blir godkjent.
+                            <p style="color: #4318a8;">Svar: Jeg har valgt en mørk gråblå bakgrunn (#1f2933) med hvit tekst (#ffffff). Denne kombinasjonen gir omtrent 14,8:1 i kontrast. Det er høyere enn WCAG AA-kravet på 4,5:1 for vanlig tekst. Derfor blir teksten lettere å lese.</p>
+                        </li>
+                    </ol>
+                </div>
+            </article>
+
+            <article class="innlevering">
+                <h2>Innlevering</h2>
+                <p>Lagre filen som <b>"Ditt_Navn_UU.html"</b> og lever den på Teams.</p>
+            </article>
+        </main>
+    </body>
+</html>
